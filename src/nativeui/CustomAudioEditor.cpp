@@ -20,11 +20,11 @@ CustomAudioEditor::CustomAudioEditor (RNBO::JuceAudioProcessor* const p,
     , _oscillatorAttachment (findParameter (p, "oscillator"), _oscillatorKnob)
     , _volumeAttachment (findParameter (p, "volume"), _volumeSlider)
 {
-    // ----- KNOB OSCILLATOR -----
-    // Angoli in radianti, 0 = ore 12 (centro in alto), si gira in senso orario.
-    // -45 gradi = 7*pi/4 (stessa posizione), +45 gradi = 9*pi/4.
+    // ----- KNOB OSCILLATOR (con il tuo PNG) -----
+    // 0 = ore 12. -45 gradi = 7*pi/4 (stessa posizione), +45 gradi = 9*pi/4.
     const float pi = MathConstants<float>::pi;
 
+    _oscillatorKnob.setLookAndFeel (&_knobLookAndFeel);
     _oscillatorKnob.setSliderStyle (Slider::RotaryHorizontalVerticalDrag);
     _oscillatorKnob.setTextBoxStyle (Slider::NoTextBox, false, 0, 0);
     _oscillatorKnob.setRotaryParameters (7.0f * pi / 4.0f,   // -45 gradi = Cycle
@@ -52,10 +52,14 @@ CustomAudioEditor::CustomAudioEditor (RNBO::JuceAudioProcessor* const p,
 
     _titleLabel.setFont (FontOptions (20.0f, Font::bold));
 
-    setSize (360, 280);
+    setSize (360, 320);
 }
 
-CustomAudioEditor::~CustomAudioEditor() = default;
+CustomAudioEditor::~CustomAudioEditor()
+{
+    // Stacca il look del knob prima che venga distrutto.
+    _oscillatorKnob.setLookAndFeel (nullptr);
+}
 
 void CustomAudioEditor::paint (Graphics& g)
 {
