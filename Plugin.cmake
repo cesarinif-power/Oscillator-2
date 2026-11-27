@@ -32,7 +32,7 @@ juce_add_plugin(RNBOAudioPlugin
   PLUGIN_MANUFACTURER_CODE "Mnvt"
   PLUGIN_CODE "Vin2"
   FORMATS ${PLUGIN_FORMATS}
-  PRODUCT_NAME "Vintage-2"
+  PRODUCT_NAME "Vintage2"
   ${_needs_web_browser})
 
 # `juce_generate_juce_header` will create a JuceHeader.h for a given target, which will be generated
